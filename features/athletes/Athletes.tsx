@@ -59,6 +59,8 @@ export default function Athletes() {
               >
                 <Image
                   src={a.image.src}
+                  placeholder={a.image.blur ? "blur" : "empty"}
+                  blurDataURL={a.image.blur}
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 50vw, 100vw"
@@ -112,6 +114,8 @@ export default function Athletes() {
             >
               <Image
                 src={a.image.src}
+                  placeholder={a.image.blur ? "blur" : "empty"}
+                  blurDataURL={a.image.blur}
                 alt=""
                 fill
                 sizes="(min-width: 640px) 45vw, 78vw"

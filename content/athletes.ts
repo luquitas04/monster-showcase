@@ -25,7 +25,7 @@ export type Athlete = {
   team: string;
   summary: string;
   featured: boolean;
-  image: { src: string; width: number; height: number; position?: string };
+  image: { src: string; width: number; height: number; position?: string; blur?: string };
   credit?: { author: string; license: string; licenseUrl: string; source: string };
 };
 
@@ -57,7 +57,7 @@ export const athletes: Athlete[] = [
     team: "McLaren",
     summary: "Lleva la garra en el casco y el buzo desde 2024, y tiene su propia lata edición limitada.",
     featured: true,
-    image: { src: "/assets/athletes/norris/lando-norris.webp", width: 1464, height: 1330, position: "40% 30%" },
+    image: { src: "/assets/athletes/norris/lando-norris.webp", width: 1464, height: 1330, position: "40% 30%", blur: "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQAgCdASoQAA8AA4BaJZgCdAYtBNP/iHksneAA/C8nHY3i86WUvDSUamhyuWoPqv05f2nU9bVPmKgKTN1cXgo+bQBYDuEBJgI3kDU2SVQ4cbGsw83TyXZo080rKOkVy26YXadlKza7kVG7zu6/ZJN3mbuyZ9QoewtzsV6k+rjStaDe1YAAAA==" },
   },
   {
     id: "quartararo",
@@ -82,7 +82,7 @@ export const athletes: Athlete[] = [
     team: "Monster Energy Yamaha",
     summary: "Campeón del mundo de MotoGP en 2021, corre con los colores de Monster Energy Yamaha.",
     featured: true,
-    image: { src: "/assets/athletes/quartararo/photo.jpg", width: 1400, height: 933, position: "45% 50%" },
+    image: { src: "/assets/athletes/quartararo/photo.jpg", width: 1400, height: 933, position: "45% 50%", blur: "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAsAA4BaJQBYdiIcX96txUAA/tc/BZa7TPZhaK+H2t3m79wbZI5decRdoDT3lmnQEJ71XhevbOdMfyl9ME2o44NZ5vm5G+k/jXiaxSitgAAA" },
     credit: {
       author: "Liauzh",
       license: "CC BY-SA 4.0",
@@ -113,7 +113,7 @@ export const athletes: Athlete[] = [
     team: "Peso semipesado",
     summary: "Campeón de UFC en dos categorías y una de las figuras del equipo Monster en el octágono.",
     featured: true,
-    image: { src: "/assets/athletes/pereira/alex-pereira.webp", width: 612, height: 408, position: "50% 30%" },
+    image: { src: "/assets/athletes/pereira/alex-pereira.webp", width: 612, height: 408, position: "50% 30%", blur: "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwAgCdASoQAAsAA4BaJZACdAYwxVnsd6J64AD+8YY78th37UGLXjo07TmjjrYfvMTvsWjkXIwRkRAWqz2+cMfO8CZedcepnrxLYPeGNlYa4IceBB2bjUsqdJHEgn+9aYXdlS6ZgAA=" },
   },
   {
     id: "hall",
@@ -135,7 +135,7 @@ export const athletes: Athlete[] = [
     team: "Team Monster",
     summary: "Oro olímpico de slopestyle en Beijing 2022 y parte del equipo Monster en los X Games.",
     featured: false,
-    image: { src: "/assets/athletes/hall/photo.jpg", width: 712, height: 1400, position: "50% 20%" },
+    image: { src: "/assets/athletes/hall/photo.jpg", width: 712, height: 1400, position: "50% 20%", blur: "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoIABAAA4BaJbACdAD0S/8QXYQAAP6JO+3XofR2jPFgP2HQLOhqBA+cil9OjrNHlbdQSRehcRAHbyrdFR529pC7hX6FkgHbG8IPOvpvOPyuzHCMCiQAAA==" },
     credit: {
       author: "Skipassion",
       license: "CC0",
@@ -166,7 +166,7 @@ export const athletes: Athlete[] = [
     team: "Las Vegas Raiders",
     summary: "El defensive end de los Raiders es embajador de la marca desde 2025.",
     featured: true,
-    image: { src: "/assets/athletes/crosby/photo.jpg", width: 945, height: 1400, position: "50% 25%" },
+    image: { src: "/assets/athletes/crosby/photo.jpg", width: 945, height: 1400, position: "50% 25%", blur: "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoLABAAA4BaJQBOgCIGAeyKCLWgAP7N4qWVNhphy6HwI7cPKog19+zupZd0UsyqukHadAF4NyxLwWcoj5aM6kKHuXOyWr/yvQtvy2PmoxHncYKeIOWGalwAAAA=" },
     credit: {
       author: "All-Pro Reels",
       license: "CC BY-SA 2.0",
@@ -199,7 +199,7 @@ export const athletes: Athlete[] = [
     team: "McLaren",
     summary: "Compañero de Norris en McLaren, con la marca en el equipo y su lata edición limitada.",
     featured: false,
-    image: { src: "/assets/athletes/piastri/oscar-piastri.webp", width: 500, height: 346, position: "60% 40%" },
+    image: { src: "/assets/athletes/piastri/oscar-piastri.webp", width: 500, height: 346, position: "60% 40%", blur: "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAQCdASoQAAsAA4BaJbACdH8ADRe3vN4A9rSPdJAxC/i0DTM5Jt/1kVkrCXFbZ41kBwJaKeosRD9JSvfVD1hN3gsl5HZFY9d/JIxnV/tWVYnB1swbxp4inlEP1Urx2bwufsS5iQAAAA==" },
   },
   {
     id: "rossi",
@@ -223,7 +223,7 @@ export const athletes: Athlete[] = [
     team: "9 títulos mundiales",
     summary: "Embajador de la marca desde 2009; corrió con el Monster Energy Yamaha en 2019 y 2020.",
     featured: true,
-    image: { src: "/assets/athletes/rossi/photo-2024.jpg", width: 800, height: 1200, position: "45% 25%" },
+    image: { src: "/assets/athletes/rossi/photo-2024.jpg", width: 800, height: 1200, position: "45% 25%", blur: "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAQCdASoLABAAA4BaJQBOgCBWpZpIAAD+yre0hJwwq0+EHs2RSyc+O8Asy0ybUYpjoFSlO+SgjV/LQ+bmb/tRYWz5aGPJh+YToZeIuT0l2oO4rS3QSxQkVeGtyQAA" },
     credit: {
       author: "Morio",
       license: "CC BY-SA 4.0",

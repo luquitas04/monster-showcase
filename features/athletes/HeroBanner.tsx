@@ -76,6 +76,8 @@ export default function HeroBanner({ slides }: { slides: Athlete[] }) {
               {loaded.has(i) && (
                 <Image
                   src={s.image.src}
+                  placeholder={s.image.blur ? "blur" : "empty"}
+                  blurDataURL={s.image.blur}
                   alt=""
                   fill
                   priority={i === 0}

@@ -5,6 +5,8 @@ export function Photo({ a, className, sizes, priority }: { a: Athlete; className
   return (
     <Image
       src={a.image.src}
+                  placeholder={a.image.blur ? "blur" : "empty"}
+                  blurDataURL={a.image.blur}
       alt={`${a.name}, ${a.discipline}`}
       fill
       priority={priority}
