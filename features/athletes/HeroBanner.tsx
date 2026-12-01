@@ -91,7 +91,7 @@ export default function HeroBanner({ slides }: { slides: Athlete[] }) {
 
             <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-36 md:justify-center md:pb-0">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--accent)]">
-                {s.discipline} · {s.team}
+                {s.discipline} - {s.team}
               </p>
               <h2 className="mt-4 max-w-3xl font-display text-6xl uppercase leading-[0.9] md:text-7xl lg:text-8xl">
                 {s.name}
