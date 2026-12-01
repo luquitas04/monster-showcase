@@ -5,7 +5,7 @@ import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 
 export const metadata: Metadata = {
-  title: "Monster Energy — Fan Concept",
+  title: "Monster Energy",
   description: "Concepto de landing para latas de energía. Proyecto de portfolio, no afiliado a la marca.",
 };
 

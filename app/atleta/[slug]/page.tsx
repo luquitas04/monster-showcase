@@ -17,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = athleteBySlug((await params).slug);
   if (!a) return {};
-  return { title: `${a.name} — Team Monster`, description: a.summary };
+  return { description: a.summary };
 }
 
 export default async function AthletePage({ params }: Props) {

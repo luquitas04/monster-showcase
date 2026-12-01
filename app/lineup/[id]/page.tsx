@@ -18,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const f = flavorById((await params).id);
   if (!f) return {};
-  return { title: `${f.name} — Lineup Monster`, description: f.tagline };
+  return { description: f.tagline };
 }
 
 export default async function CanPage({ params }: Props) {

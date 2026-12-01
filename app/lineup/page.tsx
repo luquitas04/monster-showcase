@@ -5,7 +5,6 @@ import LineupCard from "@/features/lineup/LineupCard";
 import { flavors } from "@/content/flavors";
 
 export const metadata: Metadata = {
-  title: "Lineup — Monster Energy",
   description: "Todas las latas de Monster Energy. Elegí una para conocerla.",
 };
 
