@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", Impact, sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+}
+
+:root {
+  --accent: #7cff00;
+  --bg: #0d1a05;
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  background: #050505;
+  color: #f5f5f5;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection { background: var(--accent); color: #000; }
+
+.noise::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("/assets/brand/noise.png");
+  background-size: 128px 128px;
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1.5px currentColor;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@keyframes banner-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.banner-btn {
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+  width: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  background: rgb(0 0 0 / 0.35);
+  transition: border-color 0.2s, color 0.2s;
+}
+.banner-btn:hover { border-color: var(--accent); color: var(--accent); }
+.banner-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.banner-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  height: 3rem;
+  width: 3rem;
+  transform: translateY(-50%);
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  background: rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(6px);
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+.banner-arrow:hover { border-color: var(--accent); color: var(--accent); background: rgb(0 0 0 / 0.7); }
+.banner-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (min-width: 768px) {
+  .banner-arrow { height: 3.5rem; width: 3.5rem; }
+}
+
+.nav-fill {
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+  transition: transform 0.12s linear;
+}
+.nav-link:hover .nav-fill,
+.nav-link:focus-visible .nav-fill {
+  transform: scaleX(1);
+  transition-duration: 0.3s;
+}
+.nav-link[aria-current] { color: #fff; }
+
+.logo-shape { clip-path: polygon(0 0, 100% 0, calc(100% - 2.75rem) 100%, 0 100%); }
+@media (min-width: 768px) {
+  .logo-shape { clip-path: polygon(0 0, 100% 0, calc(100% - 4rem) 100%, 0 100%); }
+}
+.logo-box:focus-visible .logo-shape:first-child { background: #fff; }
+
+.page-fade {
+  opacity: 1;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+.page-fade[data-visible="false"] {
+  opacity: 0;
+  transition: none;
+}
+
+
+@keyframes footer-reveal {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@supports (animation-timeline: view()) {
+  .footer-reveal {
+    animation: footer-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+}
+
+@keyframes flavor-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.flavor-in { animation: flavor-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes flavor-num {
+  from { opacity: 0; transform: translateY(80px); }
+  to { opacity: 0.06; transform: translateY(0); }
+}
+.flavor-num { animation: flavor-num 0.6s ease-out both; }
