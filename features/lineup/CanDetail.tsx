@@ -1,5 +1,5 @@
 import type { Flavor } from "@/content/flavors";
-import CanImage from "./CanImage";
+import CanImage from "@/components/CanImage";
 import Pattern from "./Pattern";
 import type { CanDesign } from "./designs";
 

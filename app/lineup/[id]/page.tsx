@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageFade from "@/components/PageFade";
 import CanDetail from "@/features/lineup/CanDetail";
-import CanImage from "@/features/lineup/CanImage";
+import CanImage from "@/components/CanImage";
 import { designFor } from "@/features/lineup/designs";
 import { flavorById, flavors } from "@/content/flavors";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Can from "@/components/Can";
+import CanImage from "@/components/CanImage";
 import { flavors } from "@/content/flavors";
 import { setSelectedFlavor } from "@/lib/flavor-store";
 import type { FlavorCarousel } from "./carousel";
@@ -20,6 +20,7 @@ export default function Flavors() {
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
   const f = flavors[index];
 
   useEffect(() => {
@@ -73,6 +74,7 @@ export default function Flavors() {
               if (disposed) return c.dispose();
               carouselRef.current = c;
               c.setActive(inView);
+              setReady(true);
             })
             .catch((err) => {
               console.error(err);
@@ -177,14 +179,24 @@ export default function Flavors() {
         <canvas
           ref={canvasRef}
           aria-hidden
-          className="block h-full w-full cursor-grab select-none active:cursor-grabbing"
+          className={`block h-full w-full cursor-grab select-none transition-opacity duration-500 active:cursor-grabbing ${
+            ready ? "opacity-100" : "opacity-0"
+          }`}
           style={{ touchAction: "pan-y pinch-zoom" }}
         />
-        {failed && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <Can flavor={f} className="h-[50svh] w-auto drop-shadow-[0_40px_50px_rgba(0,0,0,0.7)]" />
-          </div>
-        )}
+        <div
+          aria-hidden={!failed}
+          className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-500 ${
+            ready && !failed ? "opacity-0" : "opacity-100"
+          }`}
+        >
+          <CanImage
+            flavor={f}
+            priority={!ready}
+            sizes="(max-width: 768px) 40vw, 220px"
+            className={`h-[46svh] w-auto -rotate-[8deg] drop-shadow-[0_40px_50px_rgba(0,0,0,0.7)] ${ready || failed ? "" : "animate-pulse"}`}
+          />
+        </div>
       </div>
 
       <p className="sr-only" aria-live="polite" aria-atomic="true">

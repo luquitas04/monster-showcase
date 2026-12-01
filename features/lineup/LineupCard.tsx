@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Flavor } from "@/content/flavors";
-import CanImage from "./CanImage";
+import CanImage from "@/components/CanImage";
 import Pattern from "./Pattern";
 import { designFor } from "./designs";
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Can from "@/components/Can";
+import CanImage from "@/components/CanImage";
 import type { Flavor } from "@/content/flavors";
 import { useSelectedFlavor } from "@/lib/flavor-store";
 import { getLenis } from "@/lib/lenis";
@@ -34,6 +35,7 @@ export default function EnergyDive() {
 
   const [reduced, setReduced] = useState(false);
   const [fallback, setFallback] = useState(false);
+  const [ready, setReady] = useState(false);
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
   const spinRef = useRef(0);
@@ -191,6 +193,7 @@ export default function EnergyDive() {
             schedule();
           }
           canvas.style.opacity = "1";
+          setReady(true);
         } catch (err) {
           console.warn("[EnergyDive] WebGL no disponible, se muestra la vista estática.", err);
           if (!disposed) setFallback(true);
@@ -288,6 +291,21 @@ export default function EnergyDive() {
               aria-hidden="true"
               className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500"
             />
+          )}
+
+          {!fallback && (
+            <div
+              aria-hidden
+              className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-500 ${
+                ready ? "opacity-0" : "opacity-100"
+              }`}
+            >
+              <CanImage
+                flavor={flavor}
+                sizes="(max-width: 768px) 40vw, 240px"
+                className={`h-[42vh] w-auto rotate-[12deg] drop-shadow-[0_40px_60px_rgba(0,0,0,0.7)] ${ready ? "" : "animate-pulse"}`}
+              />
+            </div>
           )}
 
           {fallback && (
